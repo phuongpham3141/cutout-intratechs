@@ -36,6 +36,20 @@ Tập A: 4.292 ảnh không dùng để huấn luyện (3.255 ảnh thật, 173 
 
 Hơn `u2netp` ở 48 trên 69 chỉ số, kém ở 21.
 
+## Ví dụ
+
+Thư mục `examples/` có tám ảnh, mỗi ảnh gồm ba ô: ảnh gốc (`Original`), kết quả của `u2netp`, kết quả của bản này (`v2-preview`). Màu xanh lá là phần model bỏ đi; xanh nhạt là chỗ còn nửa trong suốt.
+
+- `better-…` (2 ảnh): bản này giữ trọn vật, `u2netp` để thủng hoặc trong suốt (chậu hoa, lọ tinh dầu).
+- `same-…` (3 ảnh): hai model gần như nhau (người, giày, tô phở).
+- `worse-…` (3 ảnh): bản này lấy thừa đồ bên cạnh (tay áo, khăn, khay).
+
+Tám ảnh gốc là ảnh thử của app ViCap, do model tạo ảnh vẽ, không dùng để huấn luyện. Hai model đều chạy trong ViCap nên viền đã qua bước làm sạch của app, hai bên như nhau.
+
+![Chậu hoa: u2netp mất vành chậu, bản này giữ trọn](examples/better-1-flower-bowl.jpg)
+
+![Túi thảo dược: bản này lấy thừa khăn và khay](examples/worse-2-herbal-pouch.jpg)
+
 ## Chỗ còn kém và điều cần biết trước khi dùng
 
 - **Vật nhỏ (dưới 10% diện tích ảnh)**: IoU kém `u2netp` khoảng 4 điểm, bỏ sót 1,07% so với 0,36%.
