@@ -1,0 +1,349 @@
+{
+ "ngay": "2026-12-28",
+ "may": "arm64 macOS-27.2.1-arm64-arm-64bit",
+ "onnxruntime": "1.32.0",
+ "tap_do": "A (tách theo ảnh gốc / mô hình 3D / đề bài AI, không dùng để huấn luyện)",
+ "cach_do": "co méo 320×320, chuẩn hoá như app, đầu ra số 0, ngưỡng 0,5; chi tiết ở đầu tệp huan-luyen/do.py",
+ "xet_muc_6": {
+  "tap_B": "CHƯA ĐO: chưa có tập ảnh kiểu ViCap (mục 7). Hai mức «không kém u2netp quá 2 điểm IoU / 3 điểm viền» đặt cho tập B nên chưa kết luận được; số tập A bên dưới chỉ để tham khảo.",
+  "iou_tap_A_so_voi_u2netp": {
+   "moi": 87.38,
+   "u2netp": 85.48,
+   "chenh": 1.9
+  },
+  "f_vien_tap_A_so_voi_u2netp": {
+   "moi": 78.16,
+   "u2netp": 78.68,
+   "chenh": -0.52
+  },
+  "bao_khong_co_vat_khi_co_vat": {
+   "moi": 0.14,
+   "muc": "≤ 2",
+   "dat": true
+  },
+  "bao_co_vat_khi_khong_co": {
+   "moi": 5.0,
+   "u2netp": 22.0,
+   "muc": "mong ≤ 15",
+   "dat": true
+  },
+  "iou_theo_5_loai": {
+   "chung": 87.38,
+   "tung_loai": {
+    "nguoi": 85.72,
+    "san_pham": 88.1,
+    "mon_an": 87.99,
+    "thu_cung": 83.88,
+    "khac": 87.11
+   },
+   "kem_nhat_so_voi_chung": -3.5,
+   "muc": "không loại nào kém mức chung quá 8",
+   "dat": true
+  },
+  "co_tep": {
+   "moi_MB": 4.59,
+   "u2netp_MB": 4.57,
+   "muc": "≤ 6 MB",
+   "dat": true
+  },
+  "toc_do": {
+   "moi_ms": 50.19,
+   "u2netp_ms": 50.51,
+   "muc": "không chậm hơn u2netp (cho phép nhiễu đo 5%)",
+   "dat": true
+  }
+ },
+ "model_moi": {
+  "tep": "ket-qua/thu/ai-moi-nhat.onnx",
+  "co_tep_byte": 4592237,
+  "tap": "A",
+  "so_anh": 4292,
+  "mae_moi_anh": 5.0,
+  "mae_anh_co_vat": 5.11,
+  "chung": {
+   "so_anh": 4192,
+   "iou": 87.38,
+   "f_vien": 78.16,
+   "bao_khong_co_vat": 0.14,
+   "iou_2lan": 87.88,
+   "f_vien_2lan": 79.28
+  },
+  "anh_that": {
+   "so_anh": 3255,
+   "iou": 85.89,
+   "f_vien": 74.77,
+   "bao_khong_co_vat": 0.09,
+   "iou_2lan": 86.24,
+   "f_vien_2lan": 75.75
+  },
+  "anh_ghep": {
+   "so_anh": 173,
+   "iou": 89.4,
+   "f_vien": 86.07,
+   "bao_khong_co_vat": 0.58,
+   "iou_2lan": 90.08,
+   "f_vien_2lan": 87.29
+  },
+  "anh_ai_ghep": {
+   "so_anh": 764,
+   "iou": 93.27,
+   "f_vien": 90.81,
+   "bao_khong_co_vat": 0.26,
+   "iou_2lan": 94.4,
+   "f_vien_2lan": 92.48
+  },
+  "theo_loai_anh_that": {
+   "nguoi": {
+    "so_anh": 535,
+    "iou": 85.72,
+    "f_vien": 76.42,
+    "bao_khong_co_vat": 0.0,
+    "iou_2lan": 86.01,
+    "f_vien_2lan": 77.17
+   },
+   "san_pham": {
+    "so_anh": 519,
+    "iou": 88.1,
+    "f_vien": 79.35,
+    "bao_khong_co_vat": 0.19,
+    "iou_2lan": 88.18,
+    "f_vien_2lan": 79.94
+   },
+   "mon_an": {
+    "so_anh": 399,
+    "iou": 87.99,
+    "f_vien": 71.5,
+    "bao_khong_co_vat": 0.0,
+    "iou_2lan": 88.23,
+    "f_vien_2lan": 72.53
+   },
+   "thu": {
+    "so_anh": 1267,
+    "iou": 83.88,
+    "f_vien": 73.25,
+    "bao_khong_co_vat": 0.16,
+    "iou_2lan": 84.23,
+    "f_vien_2lan": 74.28
+   },
+   "xe": {
+    "so_anh": 483,
+    "iou": 86.64,
+    "f_vien": 73.49,
+    "bao_khong_co_vat": 0.0,
+    "iou_2lan": 87.41,
+    "f_vien_2lan": 75.05
+   },
+   "khac": {
+    "so_anh": 52,
+    "iou": 91.5,
+    "f_vien": 86.31,
+    "bao_khong_co_vat": 0.0,
+    "iou_2lan": 91.76,
+    "f_vien_2lan": 86.62
+   }
+  },
+  "khac_gop_xe": {
+   "so_anh": 535,
+   "iou": 87.11,
+   "f_vien": 74.74,
+   "bao_khong_co_vat": 0.0,
+   "iou_2lan": 87.83,
+   "f_vien_2lan": 76.18
+  },
+  "vat_nho_duoi_10pt": {
+   "so_anh": 559,
+   "iou": 79.92,
+   "f_vien": 80.0,
+   "bao_khong_co_vat": 1.07,
+   "iou_2lan": 82.06,
+   "f_vien_2lan": 82.74
+  },
+  "vat_trung_mau_nen": {
+   "so_anh": 1210,
+   "iou": 84.46,
+   "f_vien": 72.71,
+   "bao_khong_co_vat": 0.25,
+   "iou_2lan": 85.41,
+   "f_vien_2lan": 74.54
+  },
+  "anh_khong_vat": {
+   "so_anh": 100,
+   "bao_co_vat": 5.0
+  },
+  "bao_khong_co_vat_2lan": 0.12,
+  "toc_do_cpu": {
+   "ms_trung_vi": 50.19,
+   "ms_p90": 51.37,
+   "so_lan": 150,
+   "luong": 4,
+   "cach_do": "xen kẽ với u2netp, 5 vòng × 30 lần"
+  }
+ },
+ "u2netp_goc": {
+  "tep": "du-lieu/doi-chieu/u2netp.onnx",
+  "co_tep_byte": 4574861,
+  "tap": "A",
+  "so_anh": 4292,
+  "mae_moi_anh": 5.68,
+  "mae_anh_co_vat": 5.77,
+  "chung": {
+   "so_anh": 4192,
+   "iou": 85.48,
+   "f_vien": 78.68,
+   "bao_khong_co_vat": 0.12,
+   "iou_2lan": 85.15,
+   "f_vien_2lan": 78.52
+  },
+  "anh_that": {
+   "so_anh": 3255,
+   "iou": 83.57,
+   "f_vien": 75.2,
+   "bao_khong_co_vat": 0.09,
+   "iou_2lan": 83.44,
+   "f_vien_2lan": 75.39
+  },
+  "anh_ghep": {
+   "so_anh": 173,
+   "iou": 89.8,
+   "f_vien": 89.29,
+   "bao_khong_co_vat": 0.0,
+   "iou_2lan": 88.44,
+   "f_vien_2lan": 87.99
+  },
+  "anh_ai_ghep": {
+   "so_anh": 764,
+   "iou": 92.64,
+   "f_vien": 91.09,
+   "bao_khong_co_vat": 0.26,
+   "iou_2lan": 91.72,
+   "f_vien_2lan": 89.71
+  },
+  "theo_loai_anh_that": {
+   "nguoi": {
+    "so_anh": 535,
+    "iou": 83.46,
+    "f_vien": 77.25,
+    "bao_khong_co_vat": 0.0,
+    "iou_2lan": 83.24,
+    "f_vien_2lan": 77.21
+   },
+   "san_pham": {
+    "so_anh": 519,
+    "iou": 84.52,
+    "f_vien": 76.56,
+    "bao_khong_co_vat": 0.19,
+    "iou_2lan": 83.7,
+    "f_vien_2lan": 76.4
+   },
+   "mon_an": {
+    "so_anh": 399,
+    "iou": 81.71,
+    "f_vien": 67.36,
+    "bao_khong_co_vat": 0.0,
+    "iou_2lan": 81.62,
+    "f_vien_2lan": 66.93
+   },
+   "thu": {
+    "so_anh": 1267,
+    "iou": 83.79,
+    "f_vien": 76.38,
+    "bao_khong_co_vat": 0.08,
+    "iou_2lan": 83.76,
+    "f_vien_2lan": 76.75
+   },
+   "xe": {
+    "so_anh": 483,
+    "iou": 83.47,
+    "f_vien": 74.32,
+    "bao_khong_co_vat": 0.21,
+    "iou_2lan": 83.69,
+    "f_vien_2lan": 74.91
+   },
+   "khac": {
+    "so_anh": 52,
+    "iou": 84.87,
+    "f_vien": 80.18,
+    "bao_khong_co_vat": 0.0,
+    "iou_2lan": 86.77,
+    "f_vien_2lan": 82.77
+   }
+  },
+  "khac_gop_xe": {
+   "so_anh": 535,
+   "iou": 83.61,
+   "f_vien": 74.89,
+   "bao_khong_co_vat": 0.19,
+   "iou_2lan": 83.99,
+   "f_vien_2lan": 75.68
+  },
+  "vat_nho_duoi_10pt": {
+   "so_anh": 559,
+   "iou": 84.01,
+   "f_vien": 85.66,
+   "bao_khong_co_vat": 0.36,
+   "iou_2lan": 83.24,
+   "f_vien_2lan": 84.78
+  },
+  "vat_trung_mau_nen": {
+   "so_anh": 1210,
+   "iou": 81.81,
+   "f_vien": 73.42,
+   "bao_khong_co_vat": 0.25,
+   "iou_2lan": 81.12,
+   "f_vien_2lan": 73.17
+  },
+  "anh_khong_vat": {
+   "so_anh": 100,
+   "bao_co_vat": 22.0
+  },
+  "bao_khong_co_vat_2lan": 0.26,
+  "toc_do_cpu": {
+   "ms_trung_vi": 50.51,
+   "ms_p90": 52.8,
+   "so_lan": 150,
+   "luong": 4,
+   "cach_do": "xen kẽ với model mới, 5 vòng × 30 lần"
+  }
+ },
+ "cac_lan_thu_khac": {
+  "thu-2-ai": {
+   "tep": "ket-qua/thu/ai-moi-nhat.onnx",
+   "chung": {
+    "so_anh": 4192,
+    "iou": 87.38,
+    "f_vien": 78.16,
+    "bao_khong_co_vat": 0.14,
+    "iou_2lan": 87.88,
+    "f_vien_2lan": 79.28
+   },
+   "anh_that": {
+    "so_anh": 3255,
+    "iou": 85.89,
+    "f_vien": 74.77,
+    "bao_khong_co_vat": 0.09,
+    "iou_2lan": 86.24,
+    "f_vien_2lan": 75.75
+   },
+   "anh_ghep": {
+    "so_anh": 173,
+    "iou": 89.4,
+    "f_vien": 86.07,
+    "bao_khong_co_vat": 0.58,
+    "iou_2lan": 90.08,
+    "f_vien_2lan": 87.29
+   },
+   "anh_khong_vat": {
+    "so_anh": 100,
+    "bao_co_vat": 5.0
+   },
+   "vat_nho_duoi_10pt": {
+    "so_anh": 559,
+    "iou": 79.92,
+    "f_vien": 80.0,
+    "bao_khong_co_vat": 1.07,
+    "iou_2lan": 82.06,
+    "f_vien_2lan": 82.74
+   }
+  }
+ }
+}

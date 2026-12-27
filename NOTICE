@@ -1,0 +1,43 @@
+tach-vat (model tách vật chính khỏi nền ảnh) — ViCap
+====================================================
+
+Trọng số trong tach-vat-fp32.onnx do ViCap tự huấn luyện từ khởi tạo ngẫu nhiên.
+Không nạp trọng số có sẵn nào (kể cả ImageNet, kể cả u2netp gốc). Không dùng model
+tách nền nào khác để tạo nhãn. Không dùng DUTS, DUT-OMRON, ECSSD, HKU-IS, PASCAL-S,
+MSRA, SOD, DIS5K hay ảnh ImageNet, kể cả để đo.
+
+1. Kiến trúc
+   U²-Net bản nhỏ (u2netp), viết lại theo định nghĩa trong kho
+   https://github.com/xuebinqin/U-2-Net — Apache License 2.0.
+   Qin, Zhang, Huang, Dehghan, Zaiane, Jagersand. «U²-Net: Going Deeper with Nested
+   U-Structure for Salient Object Detection». Pattern Recognition 106 (2020).
+   Bản Apache 2.0 lưu tại du-lieu/giay-phep/u2net-LICENSE.txt.
+
+2. Dữ liệu huấn luyện và đo
+   a) Open Images V7 (Google LLC). Nhãn (khung, mặt nạ từng vật): CC BY 4.0.
+      https://storage.googleapis.com/openimages/web/index.html
+      Ảnh: từng ảnh thuộc tác giả trên Flickr, chỉ giữ ảnh mà Flickr vào ngày
+      2026-12-26 vẫn ghi CC BY 2.0, CC BY 4.0 hoặc CC0.
+   b) COCO 2017 (COCO Consortium). Nhãn: CC BY 4.0. https://cocodataset.org
+      Ảnh: chỉ giữ ảnh có giấy phép CC BY 2.0 trong tệp nhãn và Flickr vẫn xác nhận.
+   Tác giả, link gốc và giấy phép của TỪNG ảnh (33.127 ảnh): xem ghi-cong-anh.csv.
+   Nhãn «vật chính» do ViCap tự dựng từ mặt nạ từng vật (đã sửa đổi so với nhãn gốc).
+   c) Poly Haven (https://polyhaven.com) — HDRI, texture, mô hình 3D, CC0 1.0.
+      Danh sách: tai-nguyen-cc0-polyhaven.csv. Dùng để dựng ảnh ghép và ảnh nền.
+   d) Ảnh vật có nền trong suốt do ViCap tạo bằng model vẽ ảnh gpt-image-2.5 qua
+      Kho Ảnh của ViCap (346 ảnh, 87 đề bài); mặt nạ là kênh trong suốt của ảnh.
+
+3. Giấy phép Creative Commons
+   CC BY 2.0: https://creativecommons.org/licenses/by/2.0/
+   CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+   CC0 1.0:   https://creativecommons.org/publicdomain/zero/1.0/
+   Các ảnh CC BY không được phát hành kèm model; chỉ dùng để huấn luyện và đo.
+   Thư mục so-sanh/ có in lại một số ảnh CC BY đã co nhỏ và phủ mặt nạ (đã sửa đổi);
+   tác giả và link của từng ảnh ghi trong so-sanh/danh-sach.csv.
+
+4. Phần mềm dùng khi huấn luyện
+   PyTorch (BSD-3-Clause), ONNX (Apache 2.0), ONNX Runtime (MIT), OpenCV (Apache 2.0),
+   NumPy (BSD-3-Clause), Blender (GPL; chỉ dùng làm công cụ dựng ảnh).
+
+u2netp.onnx của kho gốc (sha256 309c8469…) chỉ được dùng để đo đối chiếu, không nằm
+trong sản phẩm này.
